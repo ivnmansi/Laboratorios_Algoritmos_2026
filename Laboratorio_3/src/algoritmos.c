@@ -6,7 +6,7 @@
  * @param n 
  */
 void basefunc(int n){
-    int x = 0;
+    volatile int x = 0;
     for (int i = 0; i < n; i++){
         x += i;
     }
@@ -51,5 +51,21 @@ void f3(int n){
 void f4(int n){
     for(int i=0; i<n; i++){
         basefunc(n);
+    }
+}
+
+/**
+ * @brief O(n log n)
+ * 
+ * @param n 
+ */
+void f5(int n) {
+    int x = 0;
+    for (int i = 1; i < n; i++) {
+        int j = i;
+        while (j > 1) {
+            x += j;
+            j /= 2;   // log₂(i) iteraciones internas
+        }
     }
 }

@@ -38,29 +38,47 @@ void run_experiment(void) {
         end = clock();
         double time_f3 = (double)(end - start) / CLOCKS_PER_SEC;
 
+        // Tiempos f4
+        start = clock();
+        f4(n);
+        end = clock();
+        double time_f4 = (double)(end - start) / CLOCKS_PER_SEC;
+
+        // Tiempos f5
+        start = clock();
+        f5(n);
+        end = clock();
+        double time_f5 = (double)(end - start) / CLOCKS_PER_SEC;
+
 
 
         resultados[struct_idx].n = n;
         resultados[struct_idx].time_f1 = time_f1;
         resultados[struct_idx].time_f2 = time_f2;
         resultados[struct_idx].time_f3 = time_f3;
+        resultados[struct_idx].time_f4 = time_f4;
+        resultados[struct_idx].time_f5 = time_f5;
 
         // Guardar en CSV
         fprintf(file,
-            "%d,%f,%f,%f\n",
+            "%d,%f,%f,%f,%f,%f\n",
             resultados[struct_idx].n,
             resultados[struct_idx].time_f1,
             resultados[struct_idx].time_f2,
-            resultados[struct_idx].time_f3
+            resultados[struct_idx].time_f3,
+            resultados[struct_idx].time_f4,
+            resultados[struct_idx].time_f5
         );
 
         // Mostrar en terminal
         printf(
-            "%d %f %f %f \n",
+            "%d %f %f %f %f %f \n",
             resultados[struct_idx].n,
             resultados[struct_idx].time_f1,
             resultados[struct_idx].time_f2,
-            resultados[struct_idx].time_f3
+            resultados[struct_idx].time_f3,
+            resultados[struct_idx].time_f4,
+            resultados[struct_idx].time_f5
         );
 
         struct_idx++;
